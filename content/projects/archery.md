@@ -5,6 +5,12 @@ weight: 40
 description: "A simple shooter game built with C++ focusing on game logic and memory management."
 image: "/images/projects/archery.jpg"  # Don't forget to add this image!
 
+actions:
+  - label: "GitHub"
+    type: "github"
+    url: "https://github.com/Faizan-Ali22/Archery-2D"
+    primary: true
+
 # "games-personnel" counts towards your "Games Created" stat
 sector: "games-personnel"
 
