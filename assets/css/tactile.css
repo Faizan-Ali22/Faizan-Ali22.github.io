@@ -507,6 +507,93 @@ html[data-theme="dark"] {
 }
 .project-chip-year { color: var(--t-accent-hi); border-color: rgba(var(--t-accent-rgb), 0.4); }
 
+/* Whole card is a link: an invisible layer over the card, the button sits above it */
+.project-card-unified.has-link,
+.project-card-unified:has(.btn-action[href]) { cursor: pointer; }
+.project-card-unified-link {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+}
+/* Keyboard users get the detail view when the button has focus */
+.project-card-unified:focus-within .project-card-unified-detailed-info { opacity: 1; transform: none; }
+.project-card-unified:focus-within .project-card-unified-content { opacity: 0; }
+
+/* Hover detail: text gives way, the footer (button + status) always fits */
+.project-card-unified .project-card-unified-detailed-info {
+  justify-content: flex-start !important;
+  gap: 10px;
+  padding: 1.1rem 1.25rem 1.15rem !important;
+}
+.project-card-unified-detailed-info > div:first-child {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.project-card-unified-detailed-info .project-card-unified-title {
+  margin: 0 !important;
+  -webkit-line-clamp: 1 !important;
+  line-clamp: 1 !important;
+  flex-shrink: 0;
+}
+.project-card-unified-detailed-info .project-card-unified-detailed-description {
+  margin: 0 !important;
+  -webkit-line-clamp: 3 !important;
+  line-clamp: 3 !important;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+.project-card-unified-detailed-info .project-card-unified-technologies {
+  flex-wrap: nowrap !important;
+  overflow: hidden;
+  margin: 0 !important;
+  flex-shrink: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+.project-card-unified-detailed-info .project-card-unified-tech-item {
+  min-height: 26px !important;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.project-card-unified-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.project-card-unified-detailed-info .btn-action,
+.project-card-unified-footer .btn-action {
+  position: relative;
+  z-index: 6;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin: 0 !important;
+}
+.project-card-unified-footer .project-card-unified-meta {
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  align-items: center !important;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+.project-card-unified-footer .project-card-unified-role,
+.project-card-unified-footer .project-card-unified-status { white-space: nowrap; }
+@media (max-width: 480px) {
+  .project-card-unified-detailed-info .project-card-unified-detailed-description {
+    -webkit-line-clamp: 4 !important;
+    line-clamp: 4 !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Skills
    -------------------------------------------------------------------------- */
