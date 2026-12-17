@@ -21,7 +21,7 @@
                 <span class="hero-title-static">I'm a </span><span id="typewriter-text" class="hero-typewriter-text"></span><span class="hero-typewriter-cursor">|</span>
             </h1>
             <script>
-                window.TYPEWRITER_ROLES = [{{ range $i, $e := .personal.heroTitle }}{{ if $i }}, {{ end }}{{ . | jsonify }}{{ end }}];
+                window.TYPEWRITER_ROLES = {{ .personal.heroTitle }};
             </script>
             
             <p class="hero-description">
@@ -29,17 +29,21 @@
             </p>
 
             <div class="hero-actions">
-                <a href="mailto:{{ with $.Site.Data.profile.contact.email }}{{ . }}{{ else }}your.email@example.com{{ end }}" class="btn-action">
-                    {{- partial "icon.html" (dict "iconId" "email" "size" "18") -}}
-                    Contact
+                <a href="#projets" class="btn-action primary hero-cta-primary">
+                    {{- partial "icon.html" (dict "iconId" "gamepad" "size" "18") -}}
+                    {{ i18n "view_projects" | default "View projects" }}
                 </a>
-                <a href="/cv/" class="btn-action primary cv-choice-trigger">
+                <a href="/cv/" class="btn-action cv-choice-trigger">
                     {{- partial "icon.html" (dict "iconId" "document-download" "size" "18") -}}
                     {{ i18n "download_cv" | default "Download CV" }}
                 </a>
+                <a href="mailto:{{ with $.Site.Data.profile.contact.email }}{{ . }}{{ end }}" class="btn-action btn-ghost">
+                    {{- partial "icon.html" (dict "iconId" "email" "size" "18") -}}
+                    {{ i18n "email_me" | default "Email me" }}
+                </a>
             </div>
 
-            <div class="hero-stats" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div class="hero-stats">
                 <div class="stat-item">
                     <div class="stat-value">{{ with $.Site.Data.profile.personal.yearsExperience }}{{ . }}{{ else }}0{{ end }}</div>
                     <div class="stat-label">{{ i18n "years_pro_experience" | default "years pro experience" }}</div>

@@ -61,15 +61,15 @@ contact:
 social:
   - title: "LinkedIn"
     url: "https://linkedin.com/in/faizan-ali-378562346"
-    icon: "💼"
+    iconId: "linkedin"
     external: true
   - title: "GitHub"
     url: "https://github.com/Faizan-Ali22"
-    icon: "🐙"
+    iconId: "github"
     external: true
   - title: "Email"
     url: "mailto:faizanali95466@gmail.com"
-    icon: "📧"
+    iconId: "email"
   - title: "Discord"
     url: "#aquasenpai3351"
-    icon: "🎮"
+    iconId: "discord"

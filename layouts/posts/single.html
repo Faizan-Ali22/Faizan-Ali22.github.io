@@ -73,7 +73,7 @@
                    class="read-more-btn" 
                    target="_blank" 
                    rel="noopener noreferrer">
-                    📚 {{ i18n "source_code" | default "Source code" }}
+                    {{ partial "icon.html" (dict "iconId" "graduation" "size" "16") }} {{ i18n "source_code" | default "Source code" }}
                 </a>
                 {{ end }}
                 {{ if .Params.external_link }}
@@ -81,7 +81,7 @@
                    class="read-more-btn" 
                    target="_blank" 
                    rel="noopener noreferrer">
-                    🔗 {{ i18n "external_link" | default "External link" }}
+                    {{ partial "icon.html" (dict "iconId" "external-link" "size" "16") }} {{ i18n "external_link" | default "External link" }}
                 </a>
                 {{ end }}
             </div>

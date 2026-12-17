@@ -1,6 +1,6 @@
 baseURL = 'https://Faizan-Ali22.github.io/'
 languageCode = 'en-us'
-title = 'My Portfolio'
+title = 'Faizan Ali · Game Developer'
 
 [menus]
   [[menus.main]]
@@ -22,3 +22,16 @@ title = 'My Portfolio'
   [module.hugoVersion]
     extended = false
     min = '0.155.2'
+
+  # Expose static/images to Hugo Pipes so get-optimized-image.html can
+  # resize them and convert them to WebP. Declaring a mount replaces the
+  # default one for that root, so assets/ and static/ are listed too.
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+  [[module.mounts]]
+    source = 'static/images'
+    target = 'assets/images'

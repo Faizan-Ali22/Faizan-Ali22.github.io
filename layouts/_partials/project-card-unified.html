@@ -29,6 +29,12 @@
         <!-- Default content (visible by default) -->
         <div class="project-card-unified-content">
             <h3 class="project-card-unified-title">{{ .title }}</h3>
+            {{- if or .technologies .year }}
+            <div class="project-card-unified-chips">
+                {{- range first 2 (.technologies | default slice) }}<span class="project-chip">{{ i18n . | default . }}</span>{{ end -}}
+                {{- with .year }}<span class="project-chip project-chip-year">{{ . }}</span>{{ end -}}
+            </div>
+            {{- end }}
             {{ if .subtitle }}
             <p class="project-card-unified-subtitle">{{ .subtitle }}</p>
             {{ end }}

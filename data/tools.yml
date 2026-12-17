@@ -38,7 +38,7 @@
 #   displayedInPortfolio: true
 - key: "tool_figma"
   name: "Figma"
-  icon: "🎨"
+  iconPath: "/images/skills/figma.svg"
   category: "design"
   description: "UI/UX Design and Prototyping"
   experience: 2
@@ -46,7 +46,7 @@
 
 - key: "tool_visual_studio"
   name: "Visual Studio"
-  icon: "💻"
+  iconPath: "/images/skills/visualstudio.svg"
   category: "ide"
   description: "Integrated development environment for C++ and C#"
   experience: 3
@@ -59,7 +59,7 @@
 
 - key: "tool_unity_xr"
   name: "Unity XR"
-  icon: "🥽"
+  iconPath: "/images/skills/unity.svg"
   category: "vr"
   description: "Unity XR Interaction Toolkit & spatial development"
   experience: 2
@@ -67,7 +67,7 @@
 
 - key: "tool_oculus_sdk"
   name: "Oculus SDK"
-  icon: "👓"
+  iconPath: "/images/skills/meta.svg"
   category: "vr"
   description: "Meta XR / Oculus Integration SDK"
   experience: 2

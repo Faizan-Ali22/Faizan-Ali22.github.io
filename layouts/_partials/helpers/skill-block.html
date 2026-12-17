@@ -41,7 +41,7 @@
 {{- /* Determine icon path - always use absURL for non-localized images */ -}}
 {{- $iconPath := "" -}}
 {{- if $skill.iconPath -}}
-  {{- $iconPath = $skill.iconPath | absURL -}}
+  {{- $iconPath = $skill.iconPath | relURL -}}
 {{- else -}}
   {{- $iconPath = $skill.icon -}}
 {{- end -}}
@@ -66,7 +66,7 @@
      data-skill-category="{{ $skillCategory }}"{{ end }}>
     <span class="skill-icon">
         {{ if $skill.iconPath }}
-          <img src="{{ $iconPath }}" alt="{{ $skillName }}" class="tech-icon-svg" width="28" height="28">
+          <img src="{{ $iconPath }}" alt="" class="tech-icon-svg" width="28" height="28" loading="lazy" decoding="async">
         {{ else }}
           <span class="tech-icon-emoji">{{ $skill.icon }}</span>
         {{ end }}

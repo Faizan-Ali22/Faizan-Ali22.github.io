@@ -14,7 +14,7 @@
     </header>
 
     <div class="skills-info-box">
-        <span class="info-icon">💡</span>
+        <span class="info-icon">{{ partial "icon.html" (dict "iconId" "info" "size" "18") }}</span>
         <p class="info-text">
             {{ i18n "skills_clickable_info" | default "Click on a skill to discover related projects, educations and experiences!" }}
         </p>

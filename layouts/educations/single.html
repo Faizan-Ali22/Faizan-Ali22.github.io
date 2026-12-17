@@ -10,7 +10,7 @@
         <div class="institution-details">
           <span class="institution-name">{{ .Params.institution }}</span>
           {{- if .Params.city -}}
-            <span class="city">📍 {{ .Params.city }}</span>
+            <span class="city">{{ partial "icon.html" (dict "iconId" "map-pin" "size" "16") }} {{ .Params.city }}</span>
           {{- end -}}
         </div>
       </div>
@@ -47,7 +47,7 @@
         
         {{- if .Params.external_link -}}
           <a href="{{ .Params.external_link }}" target="_blank" rel="noopener noreferrer" class="external-link-btn">
-            🔗 {{ i18n "view_education" | default "" }}
+            {{ partial "icon.html" (dict "iconId" "external-link" "size" "16") }} {{ i18n "view_education" | default "" }}
           </a>
         {{- end -}}
       </div>
@@ -80,7 +80,7 @@
                 {{- else if eq .status "not_taken" -}}
                   📋 {{ i18n "not_taken" | default "Not taken" }}
                 {{- else if eq .status "completed" -}}
-                  🎓 {{ i18n "completed" | default "Completed" }}
+                  {{ partial "icon.html" (dict "iconId" "graduation" "size" "16") }} {{ i18n "completed" | default "Completed" }}
                 {{- else -}}
                   📋 {{ .label }}
                 {{- end -}}

@@ -47,19 +47,19 @@
   color: "#0E1128"
 
 - key: "fw_blender"
-  iconPath: "/images/skills/blender.png"
+  iconPath: "/images/skills/blender.svg"
   experience: 2
   displayedInPortfolio: true
   color: "#E87D0D"
 
 - key: "fw_adobe_photoshop"
-  iconPath: "/images/skills/adobephotoshop.png"
+  iconPath: "/images/skills/adobephotoshop.svg"
   experience: 2
   displayedInPortfolio: true
   color: "#31A8FF"
 
 - key: "fw_adobe_illustrator"
-  iconPath: "/images/skills/adobeillustrator.png"
+  iconPath: "/images/skills/adobeillustrator.svg"
   experience: 2
   displayedInPortfolio: true
   color: "#FF9A00"

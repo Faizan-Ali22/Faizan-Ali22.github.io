@@ -53,7 +53,8 @@
     <div class="specialties-grid">
       {{- range $specialties -}}
         {{- $specialtyName := i18n .key | default (.name | default "Spécialité") -}}
-        {{- $specialtyIcon := .icon | default "🧩" -}}
+        {{- $specialtyIcon := .icon | default "" -}}
+        {{- $specialtyIconPath := .iconPath | default "" -}}
         {{- $specialtySubtitle := .subtitle | default "" -}}
         {{- $specialtyExperience := .experience | default 0 -}}
         {{- $yearLabel := cond (eq $specialtyExperience 1) (i18n "year_singular" | default "year") (i18n "years_plural" | default "years") -}}
@@ -63,12 +64,12 @@
              tabindex="0" 
              role="button" 
              aria-label="{{ i18n "view_details_of" | default "View details of" }} {{ $specialtyName }}"
-             onclick="openSkillModal('{{ $specialtyName }}', '{{ $specialtyIcon }}', '{{ i18n "specialty" | default "Specialty" }}', '{{ $specialtyExperience }}', 'emoji', '{{ .key }}')"
+             onclick="openSkillModal('{{ $specialtyName }}', '{{ if $specialtyIconPath }}{{ $specialtyIconPath | relURL }}{{ else }}{{ $specialtyIcon }}{{ end }}', '{{ i18n "specialty" | default "Specialty" }}', '{{ $specialtyExperience }}', '{{ if $specialtyIconPath }}svg{{ else }}emoji{{ end }}', '{{ .key }}')"
              style="cursor: pointer;">
           
           {{/* En-tête de spécialité */}}
           <div class="specialty-header">
-            <div class="specialty-icon widget-icon widget-icon--lg" aria-hidden="true">{{ $specialtyIcon }}</div>
+            <div class="specialty-icon widget-icon widget-icon--lg" aria-hidden="true">{{ if $specialtyIconPath }}<img src="{{ $specialtyIconPath | relURL }}" alt="" class="tech-icon-svg" width="28" height="28">{{ else }}{{ $specialtyIcon }}{{ end }}</div>
             <div class="specialty-info">
               <div class="specialty-title">{{ $specialtyName }}</div>
               {{- if $specialtySubtitle -}}

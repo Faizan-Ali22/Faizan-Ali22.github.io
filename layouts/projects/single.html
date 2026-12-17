@@ -1,7 +1,7 @@
 {{ define "main" }}
 <!-- Project Hero Section -->
 {{ if .Params.image }}
-{{- $heroImg := partial "get-optimized-image.html" (dict "imagePath" .Params.image "width" 1920 "quality" 100) -}}
+{{- $heroImg := partial "get-optimized-image.html" (dict "imagePath" .Params.image "width" 1920 "quality" 82) -}}
 <style>
     body {
         --hero-bg-image: url('{{ $heroImg.src }}');
@@ -44,7 +44,12 @@
                         <img src="{{ .Params.logo }}" alt="{{ .Title }}" class="project-logo-img">
                     </div>
                     {{ else }}
-                    <h2 class="project-name-bottom">{{ .Title }}</h2>
+                    <h1 class="project-name-bottom">{{ .Title }}</h1>
+                    {{- $metaBits := slice -}}
+                    {{- with .Params.frameworks_engines }}{{ $metaBits = $metaBits | append (i18n (index . 0) | default (index . 0)) }}{{ end -}}
+                    {{- with .Params.programming_languages }}{{ $metaBits = $metaBits | append (i18n (index . 0) | default (index . 0)) }}{{ end -}}
+                    {{- if not .Date.IsZero }}{{ $metaBits = $metaBits | append (.Date.Format "2006") }}{{ end -}}
+                    {{- with $metaBits }}<p class="project-hero-meta">{{ delimit . " · " }}</p>{{ end }}
                     {{ end }}
                     
                     <!-- Project Action Buttons -->
@@ -187,35 +192,6 @@
     </div>
 </section>
 
-<!-- Project Info Boxes Section - Section distincte avant le contenu -->
-{{ $showPortfolioWidgets := true }}
-{{ if or .Params.contributors .Params.development_time .Params.gallery .Params.galleries .Params.youtube_videos .Params.youtube_galleries .Params.youtube_singles .Params.programming_languages .Params.frameworks_engines .Params.technical_specs .Params.awards $showPortfolioWidgets }}
-<section class="project-widgets-section">
-    <div class="project-widgets-wrapper">
-    <div class="project-widgets">
-        {{/* Utiliser le nouveau système de tri des widgets */}}
-        {{ partial "projects/widgets/widget-sorter.html" . }}
-    </div>
-</section>
-
-<!-- Modal pour les vidéos YouTube -->
-<div id="youtubeModal" class="youtube-modal" onclick="closeYouTubeModal()">
-    <div class="youtube-modal-content" onclick="event.stopPropagation()">
-        <button class="youtube-modal-close" onclick="closeYouTubeModal()" title="Fermer la vidéo">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
-            </svg>
-        </button>
-        <div class="youtube-modal-loading">Chargement...</div>
-        <iframe id="youtubeIframe" src="" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-        </iframe>
-    </div>
-</div>
-
-{{ end }}
-
 <!-- Project Content (seulement si le projet a du contenu markdown) -->
 {{ if .Content }}
 {{ $trimmedContent := trim .Content " \n\r\t" }}
@@ -250,6 +226,37 @@
     </div>
 {{ end }}
 {{ end }}
+
+
+<!-- Project Info Boxes Section - Section distincte avant le contenu -->
+{{ $showPortfolioWidgets := true }}
+{{ if or .Params.contributors .Params.development_time .Params.gallery .Params.galleries .Params.youtube_videos .Params.youtube_galleries .Params.youtube_singles .Params.programming_languages .Params.frameworks_engines .Params.technical_specs .Params.awards $showPortfolioWidgets }}
+<section class="project-widgets-section">
+    <div class="project-widgets-wrapper">
+    <div class="project-widgets">
+        {{/* Utiliser le nouveau système de tri des widgets */}}
+        {{ partial "projects/widgets/widget-sorter.html" . }}
+    </div>
+</section>
+
+<!-- Modal pour les vidéos YouTube -->
+<div id="youtubeModal" class="youtube-modal" onclick="closeYouTubeModal()">
+    <div class="youtube-modal-content" onclick="event.stopPropagation()">
+        <button class="youtube-modal-close" onclick="closeYouTubeModal()" title="Fermer la vidéo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+            </svg>
+        </button>
+        <div class="youtube-modal-loading">Chargement...</div>
+        <iframe id="youtubeIframe" src="" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+{{ end }}
+
 
 <!-- Navigation entre projets (toujours visible) -->
 <nav class="blog-post-navigation">

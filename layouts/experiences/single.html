@@ -14,7 +14,7 @@
       
       <div class="details">
         <span class="period">📅 {{ $experienceData.period }}</span>
-        <span class="duration">⏱️ {{ $experienceData.duration }}</span>
+        <span class="duration">{{ partial "icon.html" (dict "iconId" "clock" "size" "16") }} {{ $experienceData.duration }}</span>
         <span class="status status-{{ $experienceData.status }}">
           {{- if eq $experienceData.status "current" -}}
             🟢 En cours
@@ -22,8 +22,8 @@
             ✅ Terminé
           {{- end -}}
         </span>
-        <span class="type">💼 {{ .Params.type }}</span>
-        <span class="location">📍 {{ .Params.location }}</span>
+        {{ with .Params.employment_type }}<span class="type">{{ . }}</span>{{ end }}
+        <span class="location">{{ partial "icon.html" (dict "iconId" "map-pin" "size" "16") }} {{ .Params.location }}</span>
       </div>
     </div>
   </header>

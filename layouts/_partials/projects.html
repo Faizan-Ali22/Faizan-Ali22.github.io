@@ -5,21 +5,21 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="tabs" data-can-collapse="true" data-collapse-id="projects">
+    <div class="tabs" data-collapse-id="projects">
         <button class="tab-btn active" data-category="games" data-tab="games">
-            <span class="icon">🎮</span>
+            <span class="icon">{{ partial "icon.html" (dict "iconId" "gamepad" "size" "16") }}</span>
             <span class="tab-label">{{ i18n "games" | default "Games" }}</span>
         </button>
         <button class="tab-btn" data-category="apps-web" data-tab="apps-web">
-            <span class="icon">💻</span>
+            <span class="icon">{{ partial "icon.html" (dict "iconId" "apps" "size" "16") }}</span>
             <span class="tab-label">{{ i18n "apps_web" | default "Apps/Web" }}</span>
         </button>
         <button class="tab-btn" data-category="vr" data-tab="vr">
-            <span class="icon">🥽</span>
+            <span class="icon">{{ partial "icon.html" (dict "iconId" "headset" "size" "16") }}</span>
             <span class="tab-label">{{ i18n "vr" | default "VR" }}</span>
         </button>
         <button class="tab-btn" data-category="mods-tools" data-tab="mods-tools">
-            <span class="icon">🛠️</span>
+            <span class="icon">{{ partial "icon.html" (dict "iconId" "wrench" "size" "16") }}</span>
             <span class="tab-label">{{ i18n "mods_tools" | default "Mods & Tools" }}</span>
         </button>
     </div>
@@ -72,6 +72,7 @@
                             "status" (cond (eq .Params.status "completed") (i18n "completed" | default "Completed") (cond (eq .Params.status "in-progress") (i18n "in_progress" | default "In Progress") ""))
                             "technologies" $allTechnologies
                             "maxTechnologies" 4
+                            "year" (cond (.Date.IsZero) "" (.Date.Format "2006"))
                         ) }}
                     </div>
                 {{- end -}}

@@ -15,7 +15,7 @@ actions:
     primary: true              # Makes the button stand out more
 
 status: "completed"
-featured: true  # Set to true to show it on the Home page
+featured: false  # Set to true to show it on the Home page
 
 
 programming_languages:

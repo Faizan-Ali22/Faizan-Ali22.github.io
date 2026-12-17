@@ -25,8 +25,6 @@
 {{/* Translucent Footer Styles */}}
 {{ partial "helpers/load-css.html" "css/footer.css" }}
 
-{{/* Tech Icons Styles */}}
-<link rel="stylesheet" href="/css/tech-icons.css">
 
 {{/* Skill Icon Colors */}}
 {{ partial "helpers/load-css.html" "css/skill-icon-colors.css" }}
@@ -173,3 +171,6 @@
 {{- if $isCV }}
   {{ partial "helpers/load-scss.html" "scss/cv.scss" }}
 {{- end }}
+
+{{/* Tactile / Deformable UI layer - must stay last */}}
+{{ partial "helpers/load-css.html" "css/tactile.css" }}
