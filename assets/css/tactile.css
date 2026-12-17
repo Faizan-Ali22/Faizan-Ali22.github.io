@@ -20,12 +20,13 @@
   --t-hairline: rgba(255, 255, 255, 0.07);
   --t-highlight: rgba(255, 255, 255, 0.11);
 
-  /* Accent: warm amber for actions, teal kept for data and status */
-  --t-accent: #ffb547;
-  --t-accent-hi: #ffc96e;
-  --t-accent-lo: #f59e0b;
-  --t-accent-edge: #a35f00;
-  --t-accent-ink: #241500;
+  /* Accent: the site's own teal, rendered as liquid glass on actions */
+  --t-accent: #5eead4;
+  --t-accent-hi: #99f6e4;
+  --t-accent-lo: #4fd1c7;
+  --t-accent-rgb: 79, 209, 199;
+  --t-accent-edge: #0e4f57;
+  --t-accent-ink: #eafffb;
   --t-teal: #4fd1c7;
 
   /* Text */
@@ -104,7 +105,7 @@ h1, h2, h3,
 
 p { text-wrap: pretty; }
 
-::selection { background: rgba(255, 181, 71, 0.35); color: #fff; }
+::selection { background: rgba(var(--t-accent-rgb), 0.35); color: #fff; }
 
 :focus-visible {
   outline: 2px solid var(--t-accent) !important;
@@ -147,6 +148,33 @@ html { scrollbar-color: #2b3870 transparent; }
   box-shadow: var(--t-raise) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+
+/* Glass pass: big surfaces become frosted so the art and the ribbons
+   read through them, keeping the raised rim and offset shadow */
+.experience-card,
+.timeline-card,
+.footer-cta,
+.project-widget,
+.description-content,
+.blog-content-wrapper,
+.skill-category {
+  background: linear-gradient(180deg, rgba(36, 47, 98, 0.62) 0%, rgba(20, 27, 60, 0.66) 100%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.unified-modal-content,
+.skill-modal-content {
+  background: linear-gradient(180deg, rgba(30, 40, 86, 0.78) 0%, rgba(14, 20, 46, 0.86) 100%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+}
+#dock .dock-list {
+  background: linear-gradient(180deg, rgba(40, 52, 104, 0.55) 0%, rgba(20, 27, 60, 0.6) 100%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+  backdrop-filter: blur(18px) saturate(170%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), var(--t-raise) !important;
 }
 
 /* Cards that respond to the pointer: they lift, tilt a little toward the
@@ -219,22 +247,84 @@ html { scrollbar-color: #2b3870 transparent; }
   transition-duration: 0.08s !important;
 }
 
-/* Primary key: amber, one per view */
+/* Primary key: teal liquid glass, one per view.
+   Layers: tinted translucent body + backdrop blur, a bright specular rim
+   on top, a caustic glow pooling at the bottom, a glossy cap (::after)
+   and a light spot that follows the pointer (--gx/--gy from tactile.js). */
 .btn-action.primary,
 .tab-btn.active,
 .subtab-btn.active {
-  background: linear-gradient(180deg, var(--t-accent-hi) 0%, var(--t-accent-lo) 100%) !important;
+  --gx: 50%;
+  --gy: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(120px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.32), transparent 60%),
+    linear-gradient(180deg, rgba(var(--t-accent-rgb), 0.58) 0%, rgba(var(--t-accent-rgb), 0.26) 100%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+  backdrop-filter: blur(14px) saturate(180%) !important;
   color: var(--t-accent-ink) !important;
-  border-color: rgba(255, 220, 160, 0.6) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 0 var(--t-accent-edge), 0 12px 22px -8px rgba(245, 158, 11, 0.55) !important;
+  border: 1px solid rgba(170, 255, 245, 0.5) !important;
+  text-shadow: 0 1px 1px rgba(6, 40, 46, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -10px 18px -6px rgba(var(--t-accent-rgb), 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 3px 0 rgba(8, 44, 52, 0.85),
+    0 12px 26px -10px rgba(var(--t-accent-rgb), 0.6) !important;
 }
-.btn-action.primary:hover { background: linear-gradient(180deg, #ffd387 0%, #ffab2e 100%) !important; }
+.btn-action.primary::after,
+.tab-btn.active::before,
+.subtab-btn.active::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 6% !important;
+  right: 6% !important;
+  top: 2px !important;
+  width: auto !important;
+  height: 48% !important;
+  inset: auto;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0)) !important;
+  pointer-events: none;
+  z-index: -1 !important;
+  transition: transform 0.35s var(--t-spring), opacity 0.2s ease !important;
+}
+.btn-action.primary:hover {
+  background:
+    radial-gradient(140px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.4), transparent 60%),
+    linear-gradient(180deg, rgba(var(--t-accent-rgb), 0.58) 0%, rgba(var(--t-accent-rgb), 0.26) 100%) !important;
+}
 .btn-action.primary:active,
-.btn-action.primary.is-pressed {
-  box-shadow: inset 0 2px 6px rgba(120, 60, 0, 0.45), 0 1px 0 var(--t-accent-edge) !important;
+.btn-action.primary.is-pressed,
+.tab-btn.active:active {
+  box-shadow:
+    inset 0 2px 8px rgba(4, 30, 36, 0.55),
+    inset 0 -6px 12px -6px rgba(var(--t-accent-rgb), 0.5),
+    0 1px 0 rgba(8, 44, 52, 0.85) !important;
 }
+.btn-action.primary:active::after,
+.tab-btn.active:active::before { transform: scaleY(0.6) translateY(-20%); opacity: 0.7; }
 .btn-action.primary svg,
 .tab-btn.active svg { color: var(--t-accent-ink); stroke: currentColor; }
+.tab-btn.active .count,
+.tab-btn.active .tab-count,
+.tab-btn.active .skill-modal-tab-count {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+
+/* Secondary keys: frosted navy glass with a white rim */
+.btn-action:not(.primary):not(.btn-ghost),
+.footer-social-link,
+.blog-nav-link {
+  background: linear-gradient(180deg, rgba(46, 58, 112, 0.62) 0%, rgba(26, 34, 74, 0.62) 100%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+  backdrop-filter: blur(12px) saturate(160%) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.btn-action:not(.primary)::after { display: none !important; }
 
 /* Ghost key: text-weight action */
 .btn-action.btn-ghost {
@@ -305,7 +395,7 @@ html { scrollbar-color: #2b3870 transparent; }
   -webkit-text-fill-color: var(--t-accent) !important;
   color: var(--t-accent) !important;
   animation: none !important;
-  text-shadow: 0 2px 0 rgba(120, 60, 0, 0.55);
+  text-shadow: 0 0 24px rgba(var(--t-accent-rgb), 0.35);
 }
 .hero-typewriter-cursor { color: var(--t-accent) !important; font-weight: 400; }
 
@@ -403,7 +493,7 @@ html { scrollbar-color: #2b3870 transparent; }
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
-.project-chip-year { color: var(--t-accent-hi); border-color: rgba(255, 181, 71, 0.35); }
+.project-chip-year { color: var(--t-accent-hi); border-color: rgba(var(--t-accent-rgb), 0.4); }
 
 /* --------------------------------------------------------------------------
    Skills
@@ -472,7 +562,7 @@ img[src$="/mysql.svg"] { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) d
   border: 1px solid rgba(79, 209, 199, 0.3);
 }
 .timeline-line,
-.timeline::before { background: linear-gradient(180deg, transparent, rgba(255, 181, 71, 0.6), transparent) !important; }
+.timeline::before { background: linear-gradient(180deg, transparent, rgba(var(--t-accent-rgb), 0.6), transparent) !important; }
 
 /* --------------------------------------------------------------------------
    Project page
@@ -508,13 +598,7 @@ img[src$="/mysql.svg"] { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) d
 /* --------------------------------------------------------------------------
    Navigation dock: labelled keys with a "you are here" state
    -------------------------------------------------------------------------- */
-#dock .dock-list {
-  background: linear-gradient(180deg, rgba(31, 40, 82, 0.96) 0%, rgba(20, 27, 60, 0.96) 100%) !important;
-  border: 1px solid var(--t-hairline) !important;
-  box-shadow: var(--t-raise) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  backdrop-filter: blur(8px) !important;
-}
+#dock .dock-list { border: 1px solid rgba(255, 255, 255, 0.12) !important; }
 #dock .dock-button {
   min-width: 56px;
   min-height: 52px;
@@ -551,8 +635,8 @@ img[src$="/mysql.svg"] { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) d
   pointer-events: none;
 }
 #dock .dock-button[aria-current="page"] {
-  background: var(--t-surface-sunk) !important;
-  box-shadow: var(--t-press) !important;
+  background: rgba(var(--t-accent-rgb), 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -6px 12px -6px rgba(var(--t-accent-rgb), 0.5) !important;
 }
 #dock .dock-button[aria-current="page"] .dock-icon,
 #dock .dock-button[aria-current="page"] .dock-label { color: var(--t-accent) !important; }
@@ -674,7 +758,7 @@ main { padding-bottom: 24px; }
   border-radius: 16px !important;
   box-shadow: var(--t-raise) !important;
 }
-.tabs-dropdown-item.active { background: rgba(255, 181, 71, 0.14) !important; color: var(--t-accent-hi) !important; }
+.tabs-dropdown-item.active { background: rgba(var(--t-accent-rgb), 0.16) !important; color: var(--t-accent-hi) !important; }
 
 /* Project widgets: use the full content width and centre the grid */
 @media (min-width: 900px) {

@@ -103,6 +103,15 @@
       }
     }
 
+    // Liquid glass: the light spot on primary keys follows the pointer
+    document.addEventListener('pointermove', function (e) {
+      var key = e.target.closest && e.target.closest('.btn-action.primary, .tab-btn.active, .subtab-btn.active');
+      if (!key) return;
+      var r = key.getBoundingClientRect();
+      key.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      key.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, { passive: true });
+
     document.addEventListener('pointerup', function (e) {
       var key = e.target.closest && e.target.closest(KEY_SELECTOR);
       if (key && !key.classList.contains('t-deform')) jelly(key);
