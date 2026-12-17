@@ -23,14 +23,14 @@
 
     <!-- Navigation Tabs -->
     {{ $hasCertifications := gt (len .Site.Data.certifications) 0 }}
-    <div class="tabs" data-can-collapse="true" data-collapse-id="educationsList">
+    <div class="tabs" data-collapse-id="educationsList">
         <button class="tab-btn active" data-tab="education">
-            <span class="icon">🎓</span>
+            <span class="icon">{{ partial "icon.html" (dict "iconId" "graduation" "size" "16") }}</span>
             <span class="tab-label">{{ i18n "education" | default "Education" }}</span>
         </button>
         {{ if $hasCertifications }}
         <button class="tab-btn" data-tab="certifications">
-            <span class="icon">📜</span>
+            <span class="icon">{{ partial "icon.html" (dict "iconId" "certificate" "size" "16") }}</span>
             <span class="tab-label">{{ i18n "certifications" | default "Certifications" }}</span>
         </button>
         {{ end }}
@@ -44,8 +44,8 @@
         {{ if ne .File.BaseFileName "_index" }}
         <div class="timeline-item education-item" data-category="education">
             <div class="timeline-marker" data-marker-color="{{ .Params.color }}">
-                {{ if .Params.school_logo }}
-                    <img src="{{ .Params.school_logo }}" alt="{{ .Params.institution }}" class="timeline-school-logo">
+                {{ if or .Params.school_logo .Params.logo }}
+                    <img src="{{ .Params.school_logo | default .Params.logo }}" alt="{{ .Params.institution }}" class="timeline-school-logo">
                 {{ else }}
                     <span class="timeline-icon">{{ .Params.icon }}</span>
                 {{ end }}
@@ -83,7 +83,7 @@
                     <p class="timeline-description">{{ .Params.description }}</p>
                     
                     <div class="timeline-details">
-                        <div class="timeline-results">
+                        {{ if .Params.years_detail }}<div class="timeline-results">
                             <strong>{{ i18n "results" | default "Results:" }}</strong>
                             <div class="results-badges">
                                 {{ if .Params.years_detail }}
@@ -96,13 +96,13 @@
                                             </div>
                                         {{ else if eq .status "in_progress" }}
                                             <div class="result-badge in-progress">
-                                                <span class="badge-icon">⏳</span>
+                                                <span class="badge-icon">{{ partial "icon.html" (dict "iconId" "clock" "size" "16") }}</span>
                                                 <span class="badge-text">{{ i18n "year" | default "year" }} {{ .year }}</span>
                                                 <span class="badge-status">{{ i18n "in_progress" | default "In progress" }}</span>
                                             </div>
                                         {{ else if eq .status "not_taken" }}
                                             <div class="result-badge not-taken">
-                                                <span class="badge-icon">🚫</span>
+                                                <span class="badge-icon">{{ partial "icon.html" (dict "iconId" "close" "size" "16") }}</span>
                                                 <span class="badge-text">{{ i18n "year" | default "year" }} {{ .year }}</span>
                                                 <span class="badge-status">{{ i18n "not_taken" | default "Not taken" }}</span>
                                             </div>
@@ -113,7 +113,7 @@
                                             </div>
                                         {{ else if eq .status "completed" }}
                                             <div class="result-badge completed">
-                                                <span class="badge-icon">🎓</span>
+                                                <span class="badge-icon">{{ partial "icon.html" (dict "iconId" "graduation" "size" "16") }}</span>
                                                 <span class="badge-text">{{ i18n "year" | default "year" }} {{ .year }}</span>
                                                 <span class="badge-status">{{ i18n "completed" | default "Completed" }}</span>
                                             </div>
@@ -144,20 +144,20 @@
                                             {{ end }}
                                         {{ end }}
                                         <div class="result-badge in-progress">
-                                            <span class="badge-icon">⏳</span>
+                                            <span class="badge-icon">{{ partial "icon.html" (dict "iconId" "clock" "size" "16") }}</span>
                                             <span class="badge-text">{{ i18n "year" | default "year" }} {{ add $yearsCompleted 1 }}</span>
                                             <span class="badge-status">{{ i18n "in_progress" | default "In progress" }}</span>
                                         </div>
                                     {{ else }}
                                         <div class="result-badge general">
-                                            <span class="badge-icon">📚</span>
+                                            <span class="badge-icon">{{ partial "icon.html" (dict "iconId" "graduation" "size" "16") }}</span>
                                             <span class="badge-text">{{ i18n "education" | default "Education" }}</span>
                                             <span class="badge-status">{{ .Params.grade }}</span>
                                         </div>
                                     {{ end }}
                                 {{ end }}
                             </div>
-                        </div>
+                        </div>{{ end }}
                         
                         {{ if or .Params.programming_languages .Params.frameworks_engines .Params.tools }}
                         <div class="timeline-skills">

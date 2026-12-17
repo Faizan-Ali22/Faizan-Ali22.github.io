@@ -5,7 +5,7 @@ image: "/images/projects/zombie_survivor_3d.jpg"
 
 sector: "games-personnel"
 status: "completed"
-featured: true
+featured: false
 date: 2024-05-18               # Must be unquoted, standard Hugo format!
 
 actions:

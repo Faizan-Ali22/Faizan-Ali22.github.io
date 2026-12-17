@@ -41,5 +41,6 @@
         "status" (cond (eq $project.Params.status "completed") "Completed" (cond (eq $project.Params.status "in-progress") "In Progress" ""))
         "technologies" $allTechnologies
         "maxTechnologies" 4
+                            "year" (cond ($project.Date.IsZero) "" ($project.Date.Format "2006"))
     ) }}
 </div>

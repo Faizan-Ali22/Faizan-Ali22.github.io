@@ -9,16 +9,36 @@
 </script>
 {{ end }}
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1026">
+{{- $pageTitle := cond .IsHome (printf "%s (Unity & Unreal)" site.Title) (printf "%s | %s" .Title site.Title) -}}
+{{- $desc := "" -}}
+{{- if .IsHome -}}
+  {{- $desc = i18n "meta_description" | default "Game developer working in Unity and Unreal Engine, with 3D art and full-stack web skills. Explore games, VR training tools and web projects." -}}
+{{- else -}}
+  {{- $desc = .Params.description | default .Summary | default (i18n "meta_description") | plainify | truncate 160 -}}
+{{- end -}}
+{{- $ogImage := .Params.image | default "/images/og-image.jpg" | absURL -}}
+<title>{{ $pageTitle }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $pageTitle }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
 
 <!-- Google Fonts - Inter for consistent typography across OS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 
-<!-- Font Awesome for social icons -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 {{ partialCached "head/css.html" . .RelPermalink }}
 {{ partialCached "head/js.html" . .RelPermalink }}

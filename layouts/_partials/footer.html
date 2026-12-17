@@ -3,23 +3,23 @@
 <footer class="footer">
     <div class="footer-content">
         <div class="footer-main">
-            <div class="footer-cards">
-                <div class="footer-card aero-glass">
-                    <span class="footer-label">{{ i18n "powered_by" | default "Powered by" }}</span>
-                    <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer" class="footer-value">Hugo.io</a>
+            <div class="footer-cta tactile-surface">
+                <div class="footer-cta-text">
+                    <h2 class="footer-cta-title">{{ i18n "footer_cta_title" | default "Hiring a game developer?" }}</h2>
+                    <p>{{ i18n "footer_cta_text" }}</p>
                 </div>
-                <div class="footer-card aero-glass">
-                    <span class="footer-label">{{ i18n "designed_by" | default "Designed by" }}</span>
-                    <span class="footer-value">{{ with $profile }}{{ with .personal }}{{ .fullName | default "Your Name" }}{{ end }}{{ else }}Your Name{{ end }}</span>
+                <div class="footer-cta-actions">
+                    {{- with $profile }}{{ with .contact }}
+                    <a href="mailto:{{ .email }}" class="btn-action primary">
+                        {{- partial "icon.html" (dict "iconId" "email" "size" "18") -}}
+                        {{ i18n "email_me" | default "Email me" }}
+                    </a>
+                    {{- end }}{{ end }}
+                    <a href="/cv/" class="btn-action cv-choice-trigger">
+                        {{- partial "icon.html" (dict "iconId" "document-download" "size" "18") -}}
+                        {{ i18n "download_cv" | default "Download CV" }}
+                    </a>
                 </div>
-                <!-- <div class="footer-card aero-glass">
-                    <span class="footer-label">{{ i18n "theme" | default "Theme" }}</span>
-                    <span class="footer-value">WaveGlass</span>
-                </div>
-                <div class="footer-card aero-glass">
-                    <span class="footer-label">{{ i18n "open_source" | default "Open Source" }}</span>
-                    <a href="#" class="footer-value">Coming Soon</a>
-                </div> -->
             </div>
         </div>
 
@@ -32,17 +32,16 @@
                 <a href="{{ .url }}"
                    {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}
                    class="footer-social-link"
+                   aria-label="{{ .title }}"
                    title="{{ .title }}">
-                    {{ if .iconPath }}
-  <img src="{{ .icon }}" alt="{{ .title }}">
-{{ else }}
-  {{ .icon }}
-{{ end }}
+                    {{- with .iconId }}{{ partial "icon.html" (dict "iconId" . "size" "20") }}{{ else }}{{ .icon }}{{ end -}}
+                    <span class="footer-social-label">{{ .title }}</span>
                 </a>
                 {{ end }}
             </div>
             <div class="footer-info">
-                <p class="footer-role">{{ with $profile }}{{ with .personal }}{{ .title | default "Developer" }}{{ end }}{{ with .contact }} • {{ .location | default "" }}{{ end }}{{ end }}</p>
+                <p class="footer-role">{{ with $profile }}{{ with .personal }}{{ .title | default "Developer" }}{{ end }}{{ with .contact }} · {{ .location | default "" }}{{ end }}{{ end }}</p>
+                <p class="footer-built">{{ i18n "built_with" | default "Built with" }} <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer">Hugo</a></p>
             </div>
         </div>
     </div>

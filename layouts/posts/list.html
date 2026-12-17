@@ -9,9 +9,9 @@
     </header>
 
     <!-- Blog Navigation Tabs -->
-    <div class="tabs" data-can-collapse="true" data-collapse-id="posts">
+    <div class="tabs" data-collapse-id="posts">
         <button class="tab-btn active" data-category="all" data-tab="all">
-            <span class="icon">📚</span>
+            <span class="icon">{{ partial "icon.html" (dict "iconId" "graduation" "size" "16") }}</span>
             <span class="tab-label">{{ i18n "all" | default "All" }}</span>
         </button>
         {{/* Générer les tabs dynamiquement basé sur les catégories des posts publiés */}}

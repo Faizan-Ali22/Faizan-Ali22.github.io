@@ -2,6 +2,7 @@
 title: "Junior Game Developer"
 company: "WRP"
 location: "Islamabad, Pakistan · Hybrid"
+employment_type: "Internship"
 logo: "/images/companies/wrp.png"
 
 start_date: 2025-06-01

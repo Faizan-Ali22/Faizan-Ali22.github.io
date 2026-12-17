@@ -11,13 +11,6 @@
     <p class="experience-subtitle section-subtitle-unified">{{ i18n "experience_subtitle" | default "My professional journey, from real-world projects to skills developed in companies" }}</p>
     </div>
 
-    <!-- Navigation Tabs -->
-    <div class="tabs" data-can-collapse="true" data-collapse-id="experience">
-        <button class="tab-btn active" data-tab="experiences">
-            <span class="icon">💼</span>
-            <span class="tab-label">{{ i18n "experiences" | default "Experiences" }}</span>
-        </button>
-    </div>
 
     <!-- Experiences Timeline -->
     <div class="experience-timeline" id="experiences-timeline" data-tab="experiences">
@@ -42,8 +35,8 @@
                             <span class="job-duration">{{ $experienceData.duration }}</span>
                         </div>
                         <div class="job-info">
-                            <span class="job-type">{{ $exp.Params.type }}</span>
-                            <span class="job-location">📍 {{ $exp.Params.location }}</span>
+                            {{- with $exp.Params.employment_type }}<span class="job-type">{{ . }}</span>{{ end }}
+                            <span class="job-location">{{- partial "icon.html" (dict "iconId" "map-pin" "size" "14") -}} {{ $exp.Params.location }}</span>
                         </div>
                     </div>
                 </div>
@@ -259,7 +252,7 @@
                         </div>
                         <div class="job-info">
                             <span class="job-type">{{ $int.type }}</span>
-                            <span class="job-location">📍 {{ $int.location }}</span>
+                            <span class="job-location">{{ partial "icon.html" (dict "iconId" "map-pin" "size" "16") }} {{ $int.location }}</span>
                         </div>
                     </div>
                 </div>

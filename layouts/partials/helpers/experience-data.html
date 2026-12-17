@@ -17,13 +17,12 @@
 {{- end -}}
 
 {{/* Calculate period */}}
-{{- $startYear := $startDate.Year -}}
+{{- $startLabel := $startDate.Format "Jan 2006" -}}
 {{- $period := "" -}}
 {{- if $endDate -}}
-  {{- $endYear := $endDate.Year -}}
-  {{- $period = printf "%d - %d" $startYear $endYear -}}
+  {{- $period = printf "%s – %s" $startLabel ($endDate.Format "Jan 2006") -}}
 {{- else -}}
-  {{- $period = printf "%d - %s" $startYear (i18n "present" | default "Présent") -}}
+  {{- $period = printf "%s – %s" $startLabel (i18n "present" | default "Present") -}}
 {{- end -}}
 
 {{/* Calculate duration */}}

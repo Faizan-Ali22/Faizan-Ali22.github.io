@@ -39,7 +39,7 @@
     <div class="soft-skills-grid">
       {{- range $softSkills -}}
         {{- $skillName := i18n .key | default .key -}}
-        {{- $skillIcon := .icon | default "💡" -}}
+        {{- $skillIcon := .icon | default "" -}}
         {{- $skillIconPath := .iconPath | default "" -}}
         {{- $subtitleKey := printf "%s_subtitle" .key -}}
         {{- $skillSubtitle := i18n $subtitleKey | default "" -}}

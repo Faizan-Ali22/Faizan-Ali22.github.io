@@ -3,25 +3,25 @@
 # ============================================================
 
 - key: "skill_teamwork"
-  icon: "🤝"
+  iconPath: "/images/skills/concepts/teamwork.svg"
   displayedInPortfolio: true
 
 - key: "skill_communication"
-  icon: "💬"
+  iconPath: "/images/skills/concepts/communication.svg"
   displayedInPortfolio: true
 
 - key: "skill_problem_solving"  # Fixed key (was "Problem Solving")
-  icon: "🧩"
+  iconPath: "/images/skills/concepts/problemsolving.svg"
   displayedInPortfolio: true
 
 - key: "skill_leadership"
-  icon: "👑"
+  iconPath: "/images/skills/concepts/leadership.svg"
   displayedInPortfolio: true
 
 - key: "skill_creativity"
-  icon: "💡"
+  iconPath: "/images/skills/concepts/creativity.svg"
   displayedInPortfolio: true
 
 - key: "skill_project_management"
-  icon: "📋"
+  iconPath: "/images/skills/concepts/projectmanagement.svg"
   displayedInPortfolio: true

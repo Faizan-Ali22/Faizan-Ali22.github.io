@@ -38,9 +38,9 @@
           {{- $toolName := i18n .key -}}
           {{- $toolLabel := i18n "tool" | default "Outil" -}}
           {{- $clickDetails := i18n "click_to_see_details" | default "Cliquez pour voir les détails" -}}
-          <div class="tool-icon-mini clickable" onclick="openSkillModal('{{ $toolName }}', '/{{ .iconPath }}', '{{ $toolLabel }}', '{{ .experience }}', 'svg', '{{ .key }}')" title="{{ $toolName }} - {{ $clickDetails }}">
+          <div class="tool-icon-mini clickable" onclick="openSkillModal('{{ $toolName }}', '{{ with .iconPath }}{{ . | absURL }}{{ end }}', '{{ $toolLabel }}', '{{ .experience }}', 'svg', '{{ .key }}')" title="{{ $toolName }} - {{ $clickDetails }}">
             {{- if .iconPath -}}
-            <img src="/{{ .iconPath }}" alt="{{ $toolName }}">
+            <img src="{{ .iconPath | absURL }}" alt="{{ $toolName }}">
             {{- else -}}
             <span>{{ substr $toolName 0 2 | upper }}</span>
             {{- end -}}

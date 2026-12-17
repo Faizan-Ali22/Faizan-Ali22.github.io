@@ -37,7 +37,7 @@
           {{- range first 3 $usedSoftSkills -}}
           {{- $softSkillName := i18n .key -}}
           <div class="soft-skill-badge-mini clickable" onclick="openSkillModal('{{ $softSkillName }}', '{{ if .iconPath }}{{ .iconPath }}{{ else }}{{ .icon }}{{ end }}', 'Soft Skill', '', '{{ if .iconPath }}svg{{ else }}emoji{{ end }}', '{{ .key }}')" title="{{ i18n "click_to_see_details" | default "Click to see details" }}">
-            <span class="soft-skill-icon">{{ .icon }}</span>
+            <span class="soft-skill-icon">{{ with .iconPath }}<img src="{{ . | relURL }}" alt="" width="16" height="16" class="tech-icon-svg">{{ else }}{{ .icon }}{{ end }}</span>
             <span class="soft-skill-name">{{ $softSkillName }}</span>
           </div>
           {{- end -}}

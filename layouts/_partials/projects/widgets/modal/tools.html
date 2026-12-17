@@ -118,16 +118,16 @@
                  tabindex="0" 
                  role="button" 
                  aria-label="{{ i18n "view_details_of" | default "View details of" }} {{ $toolName }}"
-                 onclick="openSkillModal('{{ $toolName }}', '{{ if $toolIcon }}/{{ $toolIcon }}{{ else }}🛠️{{ end }}', '{{ i18n "tool" | default "Tool" }}', '{{ $toolExperience }}', '{{ if $toolIcon }}svg{{ else }}emoji{{ end }}', '{{ .key }}')"
+                 onclick="openSkillModal('{{ $toolName }}', '{{ with $toolIcon }}{{ . | absURL }}{{ end }}', '{{ i18n "tool" | default "Tool" }}', '{{ $toolExperience }}', '{{ if $toolIcon }}svg{{ else }}emoji{{ end }}', '{{ .key }}')"
                  style="cursor: pointer;">
               
               {{/* En-tête de l'outil */}}
               <div class="tool-header">
                 <div class="tool-icon widget-icon widget-icon--lg" aria-hidden="true">
                   {{- if $toolIcon -}}
-                    <img src="/{{ $toolIcon }}" alt="{{ $toolName }}" loading="lazy">
+                    <img src="{{ $toolIcon | absURL }}" alt="{{ $toolName }}" loading="lazy">
                   {{- else -}}
-                    🛠️
+                    {{ partial "icon.html" (dict "iconId" "wrench" "size" "20") }}
                   {{- end -}}
                 </div>
                 <div class="tool-info">
@@ -166,7 +166,7 @@
     
     <div class="tools-empty-state widget-note">
       <div class="widget-note-header">
-        <div class="widget-note-icon widget-icon widget-icon--md">🛠️</div>
+        <div class="widget-note-icon widget-icon widget-icon--md">{{ partial "icon.html" (dict "iconId" "wrench" "size" "20") }}</div>
         <div class="widget-note-title">{{ i18n "no_specific_tool" | default "No specific tool" }}</div>
       </div>
       <div class="widget-note-content">

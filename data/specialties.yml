@@ -3,40 +3,40 @@
 # ============================================================
 
 - key: "spec_vr_development"
-  icon: "🥽"
+  iconPath: "/images/skills/concepts/vr.svg"
   experience: 2
   displayedInPortfolio: true
 - key: "spec_video_game_development"
-  icon: "🎮"
+  iconPath: "/images/skills/concepts/videogame.svg"
   experience: 4
   displayedInPortfolio: true
 
 - key: "spec_game_design"
-  icon: "🎲"
+  iconPath: "/images/skills/concepts/gamedesign.svg"
   experience: 3
   displayedInPortfolio: true
 
 - key: "spec_level_design"
-  icon: "🗺️"
+  iconPath: "/images/skills/concepts/leveldesign.svg"
   experience: 2
   displayedInPortfolio: true
 
 - key: "spec_gameplay_dev"
-  icon: "🕹️"
+  iconPath: "/images/skills/concepts/gameplay.svg"
   experience: 3
   displayedInPortfolio: true
 
 - key: "spec_oop"
-  icon: "⚙️"
+  iconPath: "/images/skills/concepts/oop.svg"
   experience: 3
   displayedInPortfolio: true
 
 - key: "spec_3d_design"
-  icon: "🧊"
+  iconPath: "/images/skills/concepts/3d.svg"
   experience: 2
   displayedInPortfolio: true
 
 - key: "spec_ui_ux"
-  icon: "🎨"
+  iconPath: "/images/skills/concepts/uiux.svg"
   experience: 3
   displayedInPortfolio: true

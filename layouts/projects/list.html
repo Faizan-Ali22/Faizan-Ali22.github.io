@@ -57,36 +57,36 @@
             <!-- Sticky filters bar (main tabs + sub-tabs) -->
             <div class="projects-filters-bar" role="toolbar" aria-label="Project filters">
                 <!-- Main Navigation Tabs -->
-                <div class="tabs projects-tabs" role="tablist" aria-label="Types de projets" data-can-collapse="true" data-collapse-id="projectsList">
+                <div class="tabs projects-tabs" role="tablist" aria-label="Types de projets" data-collapse-id="projectsList">
                     <button class="tab-btn active" data-category="all" data-tab="all" role="tab" aria-selected="true">
-                        <span class="tab-icon icon">📦</span>
+                        <span class="tab-icon icon">{{ partial "icon.html" (dict "iconId" "grid-all" "size" "16") }}</span>
                         <span class="tab-label">{{ i18n "all" | default "All" }}</span>
                         <span class="count">{{ $allCount }}</span>
                     </button>
                     {{ if gt $gamesCount 0 }}
                     <button class="tab-btn" data-category="games" data-tab="games" role="tab" aria-selected="false">
-                        <span class="tab-icon icon">🎮</span>
+                        <span class="tab-icon icon">{{ partial "icon.html" (dict "iconId" "gamepad" "size" "16") }}</span>
                         <span class="tab-label">{{ i18n "games" | default "Games" }}</span>
                         <span class="count">{{ $gamesCount }}</span>
                     </button>
                     {{ end }}
                     {{ if gt $appsWebCount 0 }}
                     <button class="tab-btn" data-category="appsweb" data-tab="appsweb" role="tab" aria-selected="false">
-                        <span class="tab-icon icon">💻</span>
+                        <span class="tab-icon icon">{{ partial "icon.html" (dict "iconId" "apps" "size" "16") }}</span>
                         <span class="tab-label">{{ i18n "apps_web" | default "Apps/Web" }}</span>
                         <span class="count">{{ $appsWebCount }}</span>
                     </button>
                     {{ end }}
                     {{ if gt $modsCount 0 }}
                     <button class="tab-btn" data-category="mods" data-tab="mods" role="tab" aria-selected="false">
-                        <span class="tab-icon icon">🧩</span>
+                        <span class="tab-icon icon">{{ partial "icon.html" (dict "iconId" "puzzle" "size" "16") }}</span>
                         <span class="tab-label">{{ i18n "mods" | default "Mods" }}</span>
                         <span class="count">{{ $modsCount }}</span>
                     </button>
                     {{ end }}
                     {{ if gt $toolsCount 0 }}
                     <button class="tab-btn" data-category="tools" data-tab="tools" role="tab" aria-selected="false">
-                        <span class="tab-icon icon">🛠️</span>
+                        <span class="tab-icon icon">{{ partial "icon.html" (dict "iconId" "wrench" "size" "16") }}</span>
                         <span class="tab-label">{{ i18n "tools" | default "Tools & Environments" }}</span>
                         <span class="count">{{ $toolsCount }}</span>
                     </button>
@@ -97,23 +97,23 @@
                 {{ if gt $gamesCount 0 }}
                 <div class="sub-tabs" id="games-subtabs">
                     <button class="sub-tab-btn active" data-subcategory="games-all">
-                        <span class="subtab-icon">📦</span>{{ i18n "all" | default "All" }}
+                        <span class="subtab-icon">{{ partial "icon.html" (dict "iconId" "grid-all" "size" "16") }}</span>{{ i18n "all" | default "All" }}
                     </button>
                     {{ if gt $gamesProfCount 0 }}
                     <button class="sub-tab-btn" data-subcategory="games-professionnel">
-                        <span class="subtab-icon">💼</span>{{ i18n "professional" | default "Professional" }}
+                        <span class="subtab-icon">{{ partial "icon.html" (dict "iconId" "briefcase" "size" "16") }}</span>{{ i18n "professional" | default "Professional" }}
                         <span class="count">{{ $gamesProfCount }}</span>
                     </button>
                     {{ end }}
                     {{ if gt $gamesPersoCount 0 }}
                     <button class="sub-tab-btn" data-subcategory="games-personnel">
-                        <span class="subtab-icon">🎯</span>{{ i18n "personal" | default "Personal" }}
+                        <span class="subtab-icon">{{ partial "icon.html" (dict "iconId" "user" "size" "16") }}</span>{{ i18n "personal" | default "Personal" }}
                         <span class="count">{{ $gamesPersoCount }}</span>
                     </button>
                     {{ end }}
                     {{ if gt $gamesJamsCount 0 }}
                     <button class="sub-tab-btn" data-subcategory="games-gamejams">
-                        <span class="subtab-icon">⚡</span>{{ i18n "game_jams" | default "Game Jams" }}
+                        <span class="subtab-icon">{{ partial "icon.html" (dict "iconId" "zap" "size" "16") }}</span>{{ i18n "game_jams" | default "Game Jams" }}
                         <span class="count">{{ $gamesJamsCount }}</span>
                     </button>
                     {{ end }}
@@ -124,17 +124,17 @@
                 {{ if gt $appsWebCount 0 }}
                 <div class="sub-tabs" id="appsweb-subtabs">
                     <button class="sub-tab-btn active" data-subcategory="appsweb-all">
-                        <span class="subtab-icon">📦</span>{{ i18n "all" | default "All" }}
+                        <span class="subtab-icon">{{ partial "icon.html" (dict "iconId" "grid-all" "size" "16") }}</span>{{ i18n "all" | default "All" }}
                     </button>
                     {{ if gt $appsWebProfCount 0 }}
                     <button class="sub-tab-btn" data-subcategory="appsweb-professionnel">
-                        <span class="subtab-icon">🏢</span>{{ i18n "professional" | default "Professional" }}
+                        <span class="subtab-icon">{{ partial "icon.html" (dict "iconId" "building" "size" "16") }}</span>{{ i18n "professional" | default "Professional" }}
                         <span class="count">{{ $appsWebProfCount }}</span>
                     </button>
                     {{ end }}
                     {{ if gt $appsWebEtudeCount 0 }}
                     <button class="sub-tab-btn" data-subcategory="appsweb-etude">
-                        <span class="subtab-icon">🎓</span>{{ i18n "study" | default "Study" }}
+                        <span class="subtab-icon">{{ partial "icon.html" (dict "iconId" "graduation" "size" "16") }}</span>{{ i18n "study" | default "Study" }}
                         <span class="count">{{ $appsWebEtudeCount }}</span>
                     </button>
                     {{ end }}
@@ -161,7 +161,10 @@
                                 "description" .Params.description
                                 "image" $projectImage
                                 "url" .RelPermalink
-                                "status" (cond (eq .Params.status "completed") "Completed" (cond (eq .Params.status "in-progress") "En cours" ""))
+                                "status" (cond (eq .Params.status "completed") "Completed" (cond (eq .Params.status "in-progress") "In progress" ""))
+                                "technologies" ((.Params.frameworks_engines | default slice) | append (.Params.programming_languages | default slice))
+                                "maxTechnologies" 4
+                                "year" (cond (.Date.IsZero) "" (.Date.Format "2006"))
                             ) }}
                         </div>
                     {{- end -}}

@@ -71,6 +71,12 @@
     <script>{{ $typewriterJs.Content | safeJS }}</script>
   {{ end }}
   
+  <!-- Tactile / Deformable UI interactions -->
+  {{ with resources.Get "js/tactile.js" }}
+    {{ $js := . | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+  {{ end }}
+
   <!-- Global portfolio data for skill modal and other components -->
   {{ partial "portfolio-data.html" . }}
   

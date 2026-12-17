@@ -600,7 +600,7 @@ function createExperienceItem(cleanedExperience, technologies) {
         logo.loading = 'lazy';
         logo.onerror = function() {
             this.style.display = 'none';
-            logoContainer.innerHTML = '<div class="skill-modal-experience-logo-placeholder">🏢</div>';
+            logoContainer.innerHTML = '<div class="skill-modal-experience-logo-placeholder"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></div>';
         };
         
         logoContainer.appendChild(logo);
@@ -608,7 +608,7 @@ function createExperienceItem(cleanedExperience, technologies) {
     } else {
         const logoPlaceholder = document.createElement('div');
         logoPlaceholder.className = 'skill-modal-experience-logo';
-        logoPlaceholder.innerHTML = '<div class="skill-modal-experience-logo-placeholder">🏢</div>';
+        logoPlaceholder.innerHTML = '<div class="skill-modal-experience-logo-placeholder"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg></div>';
         header.appendChild(logoPlaceholder);
     }
     
