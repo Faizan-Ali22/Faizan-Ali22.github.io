@@ -520,6 +520,25 @@ html[data-theme="dark"] {
 .project-card-unified:focus-within .project-card-unified-detailed-info { opacity: 1; transform: none; }
 .project-card-unified:focus-within .project-card-unified-content { opacity: 0; }
 
+/* Clean swap between the resting face and the detail face: one fades out
+   before the other fades in, so the two titles never sit on top of each other */
+.project-card-unified .project-card-unified-content {
+  transform: none !important;
+  transition: opacity 0.18s ease 0.12s !important;
+}
+.project-card-unified .project-card-unified-detailed-info {
+  transition: opacity 0.14s ease, transform 0.14s ease !important;
+}
+.project-card-unified:hover .project-card-unified-content,
+.project-card-unified:focus-within .project-card-unified-content {
+  transform: none !important;
+  transition: opacity 0.1s ease !important;
+}
+.project-card-unified:hover .project-card-unified-detailed-info,
+.project-card-unified:focus-within .project-card-unified-detailed-info {
+  transition: opacity 0.2s ease 0.08s, transform 0.2s ease 0.08s !important;
+}
+
 /* Hover detail: text gives way, the footer (button + status) always fits */
 .project-card-unified .project-card-unified-detailed-info {
   justify-content: flex-start !important;

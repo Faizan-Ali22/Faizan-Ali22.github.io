@@ -4,6 +4,7 @@
  * - Keys (buttons, tabs, chips, skill tiles, dock) wobble back after a press.
  * - Marks the current page in the bottom dock.
  * - Project cards open their project when clicked or tapped anywhere.
+ * - Modal close buttons don't keep focus after a mouse click.
  * Everything is skipped when the visitor prefers reduced motion.
  */
 (function () {
@@ -98,9 +99,23 @@
     });
   }
 
+  /* Modal close buttons: a mouse click shouldn't leave focus (and its ring or
+     the system focus highlight) on a button that is about to disappear */
+  var CLOSE_SELECTOR = '.skill-modal-close, .unified-modal-close, .person-modal-close, .modal-close, .image-modal-close, .video-modal-close';
+  function bindModalClose() {
+    document.addEventListener('mousedown', function (e) {
+      if (e.target.closest && e.target.closest(CLOSE_SELECTOR)) e.preventDefault();
+    });
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest(CLOSE_SELECTOR);
+      if (btn && document.activeElement === btn && e.detail > 0) btn.blur();
+    });
+  }
+
   function init() {
     markCurrentDock();
     bindCardLinks();
+    bindModalClose();
     if (reduceMotion) return;
 
     if (finePointer) {
