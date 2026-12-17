@@ -3,6 +3,7 @@
  * - Cards lift and tilt slightly toward the pointer, with a light spot under it.
  * - Keys (buttons, tabs, chips, skill tiles, dock) wobble back after a press.
  * - Marks the current page in the bottom dock.
+ * - Project cards open their project when clicked or tapped anywhere.
  * Everything is skipped when the visitor prefers reduced motion.
  */
 (function () {
@@ -83,8 +84,23 @@
     el.classList.add('t-jelly');
   }
 
+  /* Whole project card opens its project, including cards built in modals */
+  function bindCardLinks() {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      var card = e.target.closest && e.target.closest('.project-card-unified');
+      if (!card || e.target.closest('a, button, input, select, textarea')) return;
+      var link = card.querySelector('a.project-card-unified-link[href], a.btn-action[href]');
+      var href = link && link.getAttribute('href');
+      if (!href || href === '#') return;
+      if (e.ctrlKey || e.metaKey) { window.open(link.href, '_blank', 'noopener'); return; }
+      window.location.href = link.href;
+    });
+  }
+
   function init() {
     markCurrentDock();
+    bindCardLinks();
     if (reduceMotion) return;
 
     if (finePointer) {

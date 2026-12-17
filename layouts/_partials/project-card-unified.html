@@ -13,7 +13,10 @@
   - .maxTechnologies: Maximum number of technologies to display (default: 4)
 */}}
 
-<div class="project-card-unified">
+<div class="project-card-unified{{ if .url }} has-link{{ end }}">
+    {{- if .url }}
+    <a href="{{ .url }}" class="project-card-unified-link" tabindex="-1" aria-hidden="true"></a>
+    {{- end }}
     <div class="project-card-unified-header">
         {{ if .image }}
         <div class="project-card-unified-image">
@@ -65,17 +68,8 @@
                 </div>
                 {{ end }}
                 
-                {{ if or .role .status }}
-                <div class="project-card-unified-meta">
-                    {{ if .role }}
-                    <span class="project-card-unified-role">{{ .role }}</span>
-                    {{ end }}
-                    {{ if .status }}
-                    <span class="project-card-unified-status status-{{ .status | lower }}">{{ .status }}</span>
-                    {{ end }}
-                </div>
-                {{ end }}
             </div>
+            <div class="project-card-unified-footer">
             {{ if .url }}
             <a href="{{ .url }}" class="btn-action">
                 {{ i18n "see_project" | default "See project" }}
@@ -84,6 +78,17 @@
                 </svg>
             </a>
             {{ end }}
+            {{ if or .role .status }}
+            <div class="project-card-unified-meta">
+                {{ if .role }}
+                <span class="project-card-unified-role">{{ .role }}</span>
+                {{ end }}
+                {{ if .status }}
+                <span class="project-card-unified-status status-{{ .status | lower }}">{{ .status }}</span>
+                {{ end }}
+            </div>
+            {{ end }}
+            </div>
         </div>
     </div>
 </div>
