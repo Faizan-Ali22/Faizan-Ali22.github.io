@@ -29,7 +29,8 @@
 // Check if animations are allowed
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (!prefersReducedMotion) {
+// With reduced motion the waves are drawn once and held still (no particles)
+{
   document.addEventListener('DOMContentLoaded', function() {
     
     /**
@@ -703,12 +704,22 @@ if (!prefersReducedMotion) {
     // Initialization
     try {
       window.fluidWaves = new FluidWaves();
-      window.heroParticles = new HeroParticles();
+      if (prefersReducedMotion) {
+        // Let the first frames settle, then hold the waves still
+        let holdTimer = null;
+        const holdStill = () => {
+          paper.view.play();
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(() => paper.view.pause(), 400);
+        };
+        holdStill();
+        window.addEventListener('resize', holdStill);
+      } else {
+        window.heroParticles = new HeroParticles();
+      }
     } catch (error) {
       console.warn('⚠️ Error during Hero Background initialization:', error);
     }
   });
-} else {
-  // Animations disabled due to user preference
 }
 </script>
