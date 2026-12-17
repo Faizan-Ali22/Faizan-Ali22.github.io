@@ -151,10 +151,6 @@
   .ribbon-group {
     animation: none;
   }
-  
-  #particles-canvas {
-    display: none;
-  }
 }
 
 /* Performance pour écrans haute résolution */
