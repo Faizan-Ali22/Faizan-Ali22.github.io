@@ -4,7 +4,7 @@
  * - Keys (buttons, tabs, chips, skill tiles, dock) wobble back after a press.
  * - Marks the current page in the bottom dock.
  * - Project cards open their project when clicked or tapped anywhere.
- * - Modal close buttons don't keep focus after a mouse click.
+ * - Mouse and touch clicks don't leave focus (and its box) on what was clicked.
  * Everything is skipped when the visitor prefers reduced motion.
  */
 (function () {
@@ -99,23 +99,38 @@
     });
   }
 
-  /* Modal close buttons: a mouse click shouldn't leave focus (and its ring or
-     the system focus highlight) on a button that is about to disappear */
-  var CLOSE_SELECTOR = '.skill-modal-close, .unified-modal-close, .person-modal-close, .modal-close, .image-modal-close, .video-modal-close';
-  function bindModalClose() {
+  /* Mouse and touch clicks don't move focus onto buttons, links, tiles or
+     tabs. Focus would leave a box behind (the browser's or the system's focus
+     highlight) wherever you click. Keyboard focus is untouched. */
+  var FIELD_SELECTOR = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]';
+  var FOCUSABLE_SELECTOR = 'a[href], button, summary, [role="button"], [role="tab"], [tabindex], label';
+  var lastPointerAt = 0;
+  function bindPointerFocus() {
+    document.addEventListener('pointerdown', function (e) {
+      lastPointerAt = Date.now();
+      var t = e.target;
+      if (!t.closest || t.closest(FIELD_SELECTOR)) return;
+      if (t.closest(FOCUSABLE_SELECTOR)) e.preventDefault();
+    }, true);
     document.addEventListener('mousedown', function (e) {
-      if (e.target.closest && e.target.closest(CLOSE_SELECTOR)) e.preventDefault();
-    });
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest && e.target.closest(CLOSE_SELECTOR);
-      if (btn && document.activeElement === btn && e.detail > 0) btn.blur();
-    });
+      var t = e.target;
+      if (!t.closest || t.closest(FIELD_SELECTOR)) return;
+      if (t.closest(FOCUSABLE_SELECTOR)) e.preventDefault();
+    }, true);
+    document.addEventListener('keydown', function () { lastPointerAt = 0; }, true);
+    // Scripts that move focus right after a click (opening a popup, switching a tab)
+    document.addEventListener('focusin', function (e) {
+      var t = e.target;
+      if (Date.now() - lastPointerAt > 1500) return;
+      if (!t || t === document.body || (t.matches && t.matches(FIELD_SELECTOR))) return;
+      if (t.blur) t.blur();
+    }, true);
   }
 
   function init() {
     markCurrentDock();
     bindCardLinks();
-    bindModalClose();
+    bindPointerFocus();
     if (reduceMotion) return;
 
     if (finePointer) {
