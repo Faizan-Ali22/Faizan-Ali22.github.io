@@ -61,10 +61,7 @@
         
         {{/* Affichage des catégories regroupées */}}
         {{- range $displayName, $toolGroups := $displayedCategories -}}
-          {{- $totalTools := 0 -}}
-          {{- range $toolGroups -}}
-            {{- $totalTools = add $totalTools (len .) -}}
-          {{- end -}}
+          {{- $totalTools := len $toolGroups -}}
           <div class="tool-category-chip widget-badge widget-badge--sm">
             {{ $displayName }} ({{ $totalTools }})
           </div>

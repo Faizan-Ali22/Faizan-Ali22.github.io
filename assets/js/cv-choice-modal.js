@@ -1,6 +1,6 @@
 /**
  * CV Version Choice Modal
- * Allows users to choose between color or print-friendly version
+ * Allows users to choose between the Unity and the Unreal Engine CV
  */
 
 class CVChoiceModal {
@@ -26,16 +26,16 @@ class CVChoiceModal {
             <p>Choose the version to download:</p>
             
            <div class="cv-choice-options">
-  <div class="cv-choice-option" data-version="color">
-    <div class="cv-choice-title">Color version</div>
-    <div class="cv-choice-desc">PDF with full design and colors</div>
-    <span class="cv-choice-recommended">📱 Recommended for screen</span>
+  <div class="cv-choice-option" data-version="unity">
+    <div class="cv-choice-title">Unity CV</div>
+    <div class="cv-choice-desc">Unity and C#: mobile, WebGL and VR games</div>
+    <span class="cv-choice-recommended">PDF</span>
   </div>
   
-  <div class="cv-choice-option" data-version="print">
-    <div class="cv-choice-title">Printable version</div>
-    <div class="cv-choice-desc">Black and white PDF, optimized for printing</div>
-    <span class="cv-choice-recommended">💰 Saves ink</span>
+  <div class="cv-choice-option" data-version="unreal">
+    <div class="cv-choice-title">Unreal Engine CV</div>
+    <div class="cv-choice-desc">Unreal Engine 5, C++ and Blueprints</div>
+    <span class="cv-choice-recommended">PDF</span>
   </div>
 </div>
             
@@ -131,13 +131,13 @@ class CVChoiceModal {
     let fileName;
     
     switch (version) {
-      case 'color':
+      case 'unity':
         pdfUrl = '/cv/CV.pdf';
-        fileName = 'CV.pdf';
+        fileName = 'Muhammad_Faizan_Ali_Unity_CV.pdf';
         break;
-      case 'print':
-        pdfUrl = '/cv/CV - Copy.pdf';
-        fileName = 'CV - Copy.pdf';
+      case 'unreal':
+        pdfUrl = '/cv/CV_Unreal_Engine.pdf';
+        fileName = 'Muhammad_Faizan_Ali_Unreal_CV.pdf';
         break;
       default:
         console.warn('Unknown version:', version);

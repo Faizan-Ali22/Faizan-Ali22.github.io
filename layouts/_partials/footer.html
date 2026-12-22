@@ -15,7 +15,7 @@
                         {{ i18n "email_me" | default "Email me" }}
                     </a>
                     {{- end }}{{ end }}
-                    <a href="/cv/" class="btn-action cv-choice-trigger">
+                    <a href="/cv/CV.pdf" class="btn-action cv-choice-trigger">
                         {{- partial "icon.html" (dict "iconId" "document-download" "size" "18") -}}
                         {{ i18n "download_cv" | default "Download CV" }}
                     </a>
@@ -32,6 +32,9 @@
                 <a href="{{ .url }}"
                    {{ if .external }}target="_blank" rel="noopener noreferrer"{{ end }}
                    class="footer-social-link"
+                   {{ if eq .title "Discord" }}
+                   onclick="event.preventDefault(); UnifiedModal.create({ type: 'discord', title: &quot;{{ i18n "my_discord" | default "My Discord" }}&quot;, icon: '/images/social/discord.svg', content: { discordId: '{{ with $.Site.Data.profile.contact.discord }}{{ . }}{{ end }}' } });"
+                   {{ end }}
                    aria-label="{{ .title }}"
                    title="{{ .title }}">
                     {{- with .iconId }}{{ partial "icon.html" (dict "iconId" . "size" "20") }}{{ else }}{{ .icon }}{{ end -}}
