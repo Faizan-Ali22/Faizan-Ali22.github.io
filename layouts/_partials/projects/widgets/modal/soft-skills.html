@@ -49,7 +49,7 @@
              data-soft-skill="{{ $skillName }}" 
              tabindex="0" 
              role="button" 
-             aria-label="Voir les détails de {{ $skillName }}"
+             aria-label="{{ i18n "view_details_of" | default "View details of" }} {{ $skillName }}"
              onclick="openSkillModal('{{ $skillName }}', '{{ if $skillIconPath }}{{ $skillIconPath }}{{ else }}{{ $skillIcon }}{{ end }}', 'Soft Skill', '', '{{ if $skillIconPath }}svg{{ else }}emoji{{ end }}', '{{ .key }}')"
              style="cursor: pointer; --skill-color: {{ $skillColor }};">
           
