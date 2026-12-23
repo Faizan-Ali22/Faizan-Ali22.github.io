@@ -28,7 +28,8 @@
 {{/* Calculate duration */}}
 {{- $targetDate := $now -}}
 {{- if $endDate -}}
-  {{- $targetDate = $endDate -}}
+  {{/* end_date is the last day worked, so count that day too */}}
+  {{- $targetDate = $endDate.AddDate 0 0 1 -}}
 {{- end -}}
 
 {{- $diffSeconds := $targetDate.Sub $startDate -}}
