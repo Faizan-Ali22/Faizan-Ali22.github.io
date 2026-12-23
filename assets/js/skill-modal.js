@@ -635,11 +635,11 @@ function createExperienceItem(cleanedExperience, technologies) {
     let periodText = '';
     if (cleanedExperience.start_date) {
         const startDate = new Date(cleanedExperience.start_date);
-        periodText = startDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long' });
+        periodText = startDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long', timeZone: 'UTC' });
         
         if (cleanedExperience.end_date) {
             const endDate = new Date(cleanedExperience.end_date);
-            periodText += ' - ' + endDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long' });
+            periodText += ' - ' + endDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long', timeZone: 'UTC' });
         } else {
             periodText += ` - ${ts('present')}`;
         }
@@ -744,11 +744,11 @@ function createEducationItem(cleanedEducation, technologies) {
     let periodText = '';
     if (cleanedEducation.start_date) {
         const startDate = new Date(cleanedEducation.start_date);
-        periodText = startDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long' });
+        periodText = startDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long', timeZone: 'UTC' });
         
         if (cleanedEducation.end_date) {
             const endDate = new Date(cleanedEducation.end_date);
-            periodText += ' - ' + endDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long' });
+            periodText += ' - ' + endDate.toLocaleDateString(getDateLocale(), { year: 'numeric', month: 'long', timeZone: 'UTC' });
         }
     }
     period.textContent = periodText;
