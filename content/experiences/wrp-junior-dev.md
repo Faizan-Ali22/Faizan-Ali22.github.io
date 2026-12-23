@@ -6,7 +6,7 @@ employment_type: "Internship"
 logo: "/images/companies/wrp.png"
 
 start_date: 2025-07-01
-end_date: 2025-11-01
+end_date: 2025-11-30
 
 description: "Internship focused on game development, contributing to core gameplay mechanics and collaborative project workflows."
 
