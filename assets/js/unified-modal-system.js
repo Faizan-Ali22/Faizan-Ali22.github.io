@@ -45,12 +45,12 @@ const MODAL_TRANSLATIONS = {
         // CV modal
         download_cv_title: "Download my Resume",
         cv_choose: "Choose the version to download:",
-        cv_color_title: "Resume",
-        cv_color_desc: "PDF",
+        cv_color_title: "General CV",
+        cv_color_desc: "Games, VR and web apps · PDF",
         cv_color_badge: "Click to Download",
-        cv_print_title: "Resume for Unreal Dev",
-        cv_print_desc: "PDF ",
-        cv_print_badge: "Unreal Engine",
+        cv_print_title: "Unreal Engine CV",
+        cv_print_desc: "Unreal Engine 5 and C++ · PDF",
+        cv_print_badge: "Click to Download",
         
         // Project widget
         widget_no_content: "No content available for this widget.",
@@ -187,7 +187,7 @@ const CONTENT_TEMPLATES = {
         <div class="unified-modal-simple-content cv-content">
             <p>${t('cv_choose')}</p>
             <div class="cv-options">
-                <button class="btn-action cv-option" onclick="UnifiedModal.downloadFile('/cv/CV.pdf','CV.pdf')">
+                <button class="btn-action cv-option" onclick="UnifiedModal.downloadFile('/cv/CV.pdf','Muhammad_Faizan_Ali_CV.pdf')">
                     <div class="cv-icon">${getDocumentIcon(32)}</div>
                     <div class="cv-text">
                         <div class="cv-title">${t('cv_color_title')}</div>
@@ -196,7 +196,7 @@ const CONTENT_TEMPLATES = {
                     </div>
                 </button>
                 ${showPrintableCv ? `
-                <button class="btn-action cv-option" onclick="UnifiedModal.downloadFile('/cv/CV_Unreal_Engine.pdf','CV_Unreal_Engine.pdf')">
+                <button class="btn-action cv-option" onclick="UnifiedModal.downloadFile('/cv/CV_Unreal_Engine.pdf','Muhammad_Faizan_Ali_Unreal_Engine_CV.pdf')">
                     <div class="cv-icon">${getPrinterIcon(32)}</div>
                     <div class="cv-text">
                         <div class="cv-title">${t('cv_print_title')}</div>
