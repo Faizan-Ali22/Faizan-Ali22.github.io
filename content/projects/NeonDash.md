@@ -4,14 +4,7 @@ weight: 15
 description: "A fast-paced 3D platformer endless runner built in Unreal Engine 5.7 utilizing C++ and Blueprints, featuring dynamic level generation, responsive movement physics, and neon visual effects."
 image: "/images/projects/neon_dash.jpg"
 
-date: 2025-07-16               # Must be unquoted, standard Hugo format!
-
-# Add this 'actions' block to generate buttons below the project title
-actions:
-  - label: "GitHub"
-    type: "github"
-    url: "https://github.com/Faizan-Ali22/Neon-Dash"
-    primary: true              # Makes the button stand out more
+date: 2026-07-16               # Must be unquoted, standard Hugo format!
 
 sector: "games-personnel"
 status: "Completed"

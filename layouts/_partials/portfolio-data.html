@@ -110,7 +110,7 @@ window.portfolioExperiences = [
             logo: {{ .Params.logo | jsonify }},
             start_date: {{ .Params.start_date | jsonify }},
             end_date: {{ .Params.end_date | jsonify }},
-            type: {{ .Params.type | jsonify }},
+            type: {{ .Params.employment_type | default .Params.type | jsonify }},
             location: {{ .Params.location | jsonify }},
             description: {{ .Params.description | jsonify }},
             url: {{ .RelPermalink | jsonify }},
