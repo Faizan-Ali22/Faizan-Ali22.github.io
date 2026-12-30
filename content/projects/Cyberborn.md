@@ -6,13 +6,6 @@ image: "/images/projects/cyberborn.jpg"
 
 date: 2025-12-16               # Must be unquoted, standard Hugo format!
 
-# Add this 'actions' block to generate buttons below the project title
-actions:
-  - label: "GitHub"
-    type: "github"
-    url: "https://github.com/Faizan-Ali22/Cyberborn"
-    primary: true              # Makes the button stand out more
-
 sector: "games-personnel"
 status: "Completed"
 featured: true

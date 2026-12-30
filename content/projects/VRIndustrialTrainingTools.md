@@ -11,9 +11,6 @@ actions:
     type: "github"
     url: "https://github.com/Faizan-Ali22/Tools-Workshop-Vr"
     primary: true
-  - label: "Watch Demo"
-    type: "youtube"
-    url: "https://www.youtube.com/watch?v=placeholder"
 
 sector: "vr-professionnel"
 status: "Completed"
